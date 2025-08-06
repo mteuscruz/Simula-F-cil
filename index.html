@@ -1,3 +1,14 @@
+<div id="auth-section">
+  <h2>Login</h2>
+  <input id="login-email" type="email" placeholder="Email"><br>
+  <input id="login-password" type="password" placeholder="Senha"><br>
+  <button id="login-btn">Entrar</button>
+  <button id="signup-btn">Criar conta</button>
+  <div id="login-error" style="color:red"></div>
+</div>
+<div id="app-section" style="display:none">
+  <!-- Seu app de simulados vai aqui -->
+</div>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -7,6 +18,13 @@
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
+<!-- Biblioteca do Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script>
+  const SUPABASE_URL = "https://fmccdysptupbzkslpalc.supabase.co";
+  const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZtY2NkeXNwdHVwYnprc2xwYWxjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQ1MDc1ODQsImV4cCI6MjA3MDA4MzU4NH0.ypSY4BJ4EvKdwyQbpmToU9WD6270whqE27sldWdrPH8";
+  const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+</script>
 <body>
     <div class="app">
         <!-- Header -->

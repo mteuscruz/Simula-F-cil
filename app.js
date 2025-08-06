@@ -1,3 +1,36 @@
+// Login
+document.getElementById('login-btn').onclick = async () => {
+  const email = document.getElementById('login-email').value;
+  const password = document.getElementById('login-password').value;
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) {
+    document.getElementById('login-error').innerText = error.message;
+  } else {
+    showAppSection();
+  }
+};
+
+// Sign up (criar conta)
+document.getElementById('signup-btn').onclick = async () => {
+  const email = document.getElementById('login-email').value;
+  const password = document.getElementById('login-password').value;
+  const { error } = await supabase.auth.signUp({ email, password });
+  if (error) {
+    document.getElementById('login-error').innerText = error.message;
+  } else {
+    alert("Confirme o email para ativar sua conta!");
+  }
+};
+
+function showAppSection() {
+  document.getElementById('auth-section').style.display = 'none';
+  document.getElementById('app-section').style.display = 'block';
+}
+
+// Checa se o usuário já está logado
+supabase.auth.getUser().then(({ data }) => {
+  if (data.user) showAppSection();
+});
 // PRF Simulados System
 class PRFSystem {
     constructor() {

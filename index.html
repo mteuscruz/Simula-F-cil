@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Análise PRF - Simulados</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header__content">
+                    <div class="header__logo">
+                        <div class="header__badge">📓</div>
+                        <div class="header__text">
+                            <h1>Simula Fácil</h1>
+                            <span></span>
+                        </div>
+                    </div>
+                    <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+                        <div class="toggle-switch">
+                            <div class="toggle-slider"></div>
+                        </div>
+                        <span class="theme-label">🌙</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav" id="navigation">
+            <div class="container">
+                <div class="nav__tabs">
+                    <button class="nav__tab nav__tab--active" data-section="dashboard">
+                        <span class="nav__icon">📊</span>
+                        <span>Dashboard</span>
+                    </button>
+                    <button class="nav__tab" data-section="simulados">
+                        <span class="nav__icon">📝</span>
+                        <span>Simulados</span>
+                    </button>
+                    <button class="nav__tab" data-section="disciplinas">
+                        <span class="nav__icon">📚</span>
+                        <span>Disciplinas</span>
+                    </button>
+                    <button class="nav__tab" data-section="relatorios">
+                        <span class="nav__icon">📈</span>
+                        <span>Relatórios</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main">
+            <div class="container">
+                
+                <!-- Dashboard Section -->
+                <section class="section section--active" id="dashboard">
+                    <div class="section__header">
+                        <h2>Dashboard</h2>
+                        <p>Visão geral do seu desempenho</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-card__icon">📝</div>
+                            <div class="stat-card__content">
+                                <div class="stat-card__number" id="totalSimulados">0</div>
+                                <div class="stat-card__label">Total de Simulados</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card__icon">🎯</div>
+                            <div class="stat-card__content">
+                                <div class="stat-card__number" id="metaPontuacao">-</div>
+                                <div class="stat-card__label">Meta de Pontuação</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card__icon">⚠️</div>
+                            <div class="stat-card__content">
+                                <div class="stat-card__number" id="piorDisciplina1">-</div>
+                                <div class="stat-card__label">1ª Pior Disciplina</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card__icon">📉</div>
+                            <div class="stat-card__content">
+                                <div class="stat-card__number" id="piorDisciplina2">-</div>
+                                <div class="stat-card__label">2ª Pior Disciplina</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card__icon">📊</div>
+                            <div class="stat-card__content">
+                                <div class="stat-card__number" id="mediaGeral">0%</div>
+                                <div class="stat-card__label">Média Geral</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card__icon">🏆</div>
+                            <div class="stat-card__content">
+                                <div class="stat-card__number" id="mediaPontuacao">0 pts</div>
+                                <div class="stat-card__label">Média de Pontuação</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-charts">
+                        <div class="chart-row">
+
+                            <div class="chart-container" style="position: relative; height: 400px;">
+                                <h3>Crescimento por Pontuação</h3>
+                                <canvas id="growthChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Simulados Section -->
+                <section class="section" id="simulados">
+                    <div class="section__header">
+                        <div>
+                            <h2>Simulados</h2>
+                            <div class="meta-section">
+                                <label for="metaInput">Meta atual de pontos:</label>
+                                <input type="number" id="metaInput" class="meta-input form-control" min="0" placeholder="Ex: 70">
+                                <button class="btn btn--sm btn--primary" id="saveMetaBtn">Salvar</button>
+                            </div>
+                        </div>
+                        <button class="btn btn--primary" id="addSimuladoBtn">
+                            Adicionar Simulado
+                        </button>
+                    </div>
+
+                    <div class="simulados-list" id="simuladosList">
+                        <!-- Simulados will be rendered here -->
+                    </div>
+                </section>
+
+                <!-- Disciplinas Section -->
+                <section class="section" id="disciplinas">
+                    <div class="section__header">
+                        <h2>Disciplinas</h2>
+                        <button class="btn btn--primary" id="addDisciplinaBtn">
+                            Adicionar Disciplina
+                        </button>
+                    </div>
+
+                    <div class="disciplinas-list" id="disciplinasList">
+                        <!-- Disciplinas will be rendered here -->
+                    </div>
+                </section>
+
+                <!-- Relatórios Section -->
+                <section class="section" id="relatorios">
+                    <div class="section__header">
+                        <div>
+                            <h2>Relatórios</h2>
+                            <p>Análise detalhada do desempenho</p>
+                        </div>
+                        <div class="report-controls">
+                            <label for="disciplinaSelect">Filtrar por disciplina:</label>
+                            <select class="form-control" id="disciplinaSelect">
+                                <option value="">Todas as disciplinas</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="reports-grid">
+                        <div class="report-card">
+                            <h3>Evolução por Disciplina</h3>
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="evolutionChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="report-card">
+                            <h3>Distribuição de Desempenho (Últimos 7)</h3>
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="performanceChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="report-card report-card--full">
+                            <h3>Estatísticas Detalhadas</h3>
+                            <div id="detailedStats">
+                                <!-- Detailed stats will be rendered here -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- Mobile Bottom Navigation -->
+        <nav class="bottom-nav" id="bottomNav">
+            <button class="bottom-nav__item bottom-nav__item--active" data-section="dashboard">
+                <span class="bottom-nav__icon">📊</span>
+                <span class="bottom-nav__label">Dashboard</span>
+            </button>
+            <button class="bottom-nav__item" data-section="simulados">
+                <span class="bottom-nav__icon">📝</span>
+                <span class="bottom-nav__label">Simulados</span>
+            </button>
+            <button class="bottom-nav__item" data-section="disciplinas">
+                <span class="bottom-nav__icon">📚</span>
+                <span class="bottom-nav__label">Disciplinas</span>
+            </button>
+            <button class="bottom-nav__item" data-section="relatorios">
+                <span class="bottom-nav__icon">📈</span>
+                <span class="bottom-nav__label">Relatórios</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Modals -->
+    
+    <!-- Add Simulado Modal -->
+    <div class="modal hidden" id="addSimuladoModal">
+        <div class="modal__overlay" id="simuladoModalOverlay"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3>Adicionar Simulado</h3>
+                <button class="modal__close" id="closeSimuladoModal">&times;</button>
+            </div>
+            <form class="modal__body" id="simuladoForm">
+                <div class="form-group">
+                    <label class="form-label">Nome do Simulado</label>
+                    <input type="text" class="form-control" id="simuladoNome" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Data</label>
+                    <input type="date" class="form-control" id="simuladoData" required>
+                </div>
+                <div class="modal__footer">
+                    <button type="button" class="btn btn--outline" id="cancelSimulado">Cancelar</button>
+                    <button type="submit" class="btn btn--primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Disciplina Modal -->
+    <div class="modal hidden" id="addDisciplinaModal">
+        <div class="modal__overlay" id="disciplinaModalOverlay"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3>Adicionar Disciplina</h3>
+                <button class="modal__close" id="closeDisciplinaModal">&times;</button>
+            </div>
+            <form class="modal__body" id="disciplinaForm">
+                <div class="form-group">
+                    <label class="form-label">Nome da Disciplina</label>
+                    <input type="text" class="form-control" id="disciplinaNome" required>
+                </div>
+                <div class="modal__footer">
+                    <button type="button" class="btn btn--outline" id="cancelDisciplina">Cancelar</button>
+                    <button type="submit" class="btn btn--primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Desempenho Modal -->
+    <div class="modal hidden" id="addDesempenhoModal">
+        <div class="modal__overlay" id="desempenhoModalOverlay"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3>Adicionar Desempenho</h3>
+                <button class="modal__close" id="closeDesempenhoModal">&times;</button>
+            </div>
+            <form class="modal__body" id="desempenhoForm">
+                <div class="form-group">
+                    <label class="form-label">Disciplina</label>
+                    <select class="form-control" id="desempenhoDisciplina" required>
+                        <!-- Options will be populated dynamically -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Questões Corretas</label>
+                    <input type="number" class="form-control" id="desempenhoAcertos" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Questões Erradas</label>
+                    <input type="number" class="form-control" id="desempenhoErros" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Questões em Branco</label>
+                    <input type="number" class="form-control" id="desempenhoBrancos" min="0" value="0" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Total de Questões</label>
+                    <input type="number" class="form-control" id="desempenhoTotal" min="1" required>
+                </div>
+                <div class="modal__footer">
+                    <button type="button" class="btn btn--outline" id="cancelDesempenho">Cancelar</button>
+                    <button type="submit" class="btn btn--primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+<script src="app.js"></script>
+</body>
+</html>
